@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>Expense Tracker - Advanced Financial Management</title>
+    <meta name="description" content="A modern, responsive expense tracker with advanced analytics and beautiful UI">
+    <meta name="keywords" content="expense tracker, budget, finance, money management, analytics, charts">
+    <meta name="author" content="Expense Tracker">
+    <meta property="og:title" content="Advanced Expense Tracker">
+    <meta property="og:description" content="A modern, responsive expense tracker with advanced analytics and beautiful UI">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#6366f1">
+    <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+    
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- jsPDF CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" role="navigation" aria-label="Main navigation">
+        <div class="nav-container">
+            <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle mobile menu" aria-expanded="false">
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+            </button>
+            <div class="nav-brand">
+                <i class="fas fa-wallet" aria-hidden="true"></i>
+                <span>ExpenseTracker</span>
+            </div>
+            <div class="nav-controls">
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                    <i class="fas fa-moon" aria-hidden="true"></i>
+                </button>
+                <button class="settings-btn" id="settingsBtn" aria-label="Open settings">
+                    <i class="fas fa-cog" aria-hidden="true"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <main class="main-container">
+        <!-- Mobile Sidebar Overlay -->
+        <div class="sidebar-overlay" id="sidebarOverlay" aria-hidden="true"></div>
+        
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" role="complementary" aria-label="Navigation menu">
+            <nav class="sidebar-nav">
+                <button class="nav-item active" data-section="dashboard" aria-current="page">
+                    <i class="fas fa-chart-pie" aria-hidden="true"></i>
+                    <span>Dashboard</span>
+                </button>
+                <button class="nav-item" data-section="expenses">
+                    <i class="fas fa-receipt" aria-hidden="true"></i>
+                    <span>Expenses</span>
+                </button>
+                <button class="nav-item" data-section="add-expense">
+                    <i class="fas fa-plus-circle" aria-hidden="true"></i>
+                    <span>Add Expense</span>
+                </button>
+                <button class="nav-item" data-section="add-income">
+                    <i class="fas fa-plus" aria-hidden="true"></i>
+                    <span>Add Income</span>
+                </button>
+                <button class="nav-item" data-section="income-list">
+                    <i class="fas fa-money-bill-wave" aria-hidden="true"></i>
+                    <span>Income</span>
+                </button>
+                <button class="nav-item" data-section="budget-planning">
+                    <i class="fas fa-piggy-bank" aria-hidden="true"></i>
+                    <span>Budget Plan</span>
+                </button>
+                <button class="nav-item" data-section="budget">
+                    <i class="fas fa-calendar-check" aria-hidden="true"></i>
+                    <span>Daily Budget</span>
+                </button>
+                <button class="nav-item" data-section="reports">
+                    <i class="fas fa-chart-line" aria-hidden="true"></i>
+                    <span>Reports</span>
+                </button>
+            </nav>
+        </aside>
+
+        <!-- Content Area -->
+        <div class="content-area">
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="section active" role="main" aria-labelledby="dashboard-title">
+                <header class="section-header">
+                    <h1 id="dashboard-title">Dashboard</h1>
+                    <div class="date-filter">
+                        <select id="dashboardFilter" aria-label="Filter dashboard data">
+                            <option value="month">This Month</option>
+                            <option value="week">This Week</option>
+                            <option value="year">This Year</option>
+                        </select>
+                    </div>
+                </header>
+
+                <!-- Summary Cards -->
+                <div class="summary-grid">
+                    <div class="summary-card">
+                        <div class="card-icon">
+                            <i class="fas fa-wallet" aria-hidden="true"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3>Remaining Balance</h3>
+                            <p class="amount" id="totalBalance">$0.00</p>
+                        </div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="card-icon">
+                            <i class="fas fa-arrow-up" aria-hidden="true"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3>Total Income</h3>
+                            <p class="amount" id="totalIncome">$0.00</p>
+                        </div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="card-icon">
+                            <i class="fas fa-arrow-down" aria-hidden="true"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3>Total Expenses</h3>
+                            <p class="amount" id="totalExpenses">$0.00</p>
+                        </div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="card-icon">
+                            <i class="fas fa-calendar-day" aria-hidden="true"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3>Today's Spending</h3>
+                            <p class="amount" id="todaySpending">$0.00</p>
+                        </div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="card-icon">
+                            <i class="fas fa-piggy-bank" aria-hidden="true"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3>Budget Planned</h3>
+                            <p class="amount" id="budgetPlanned">$0.00</p>
+                        </div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="card-icon">
+                            <i class="fas fa-clock" aria-hidden="true"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3>Daily Limit</h3>
+                            <p class="amount" id="dailyLimit">$0.00</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Grid -->
+                <div class="charts-grid">
+                    <div class="chart-container">
+                        <h3>Expenses by Category</h3>
+                        <canvas id="categoryChart" role="img" aria-label="Pie chart showing expense breakdown by category"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <h3>Weekly Spending Trend</h3>
+                        <canvas id="weeklyChart" role="img" aria-label="Line chart showing weekly spending trend"></canvas>
+                    </div>
+                </div>
+
+                <!-- Recent Expenses -->
+                <div class="recent-expenses">
+                    <h3>Recent Expenses</h3>
+                    <div class="expense-list" id="recentExpensesList" role="list" aria-label="Recent expenses list">
+                        <!-- Dynamic content -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Expenses Section -->
+            <section id="expenses" class="section" role="main" aria-labelledby="expenses-title">
+                <header class="section-header">
+                    <h1 id="expenses-title">All Expenses</h1>
+                    <div class="expense-controls">
+                        <div class="search-box">
+                            <i class="fas fa-search" aria-hidden="true"></i>
+                            <input type="text" id="expenseSearch" placeholder="Search expenses..." aria-label="Search expenses">
+                        </div>
+                        <select id="expenseSort" aria-label="Sort expenses">
+                            <option value="date-desc">Date (Newest)</option>
+                            <option value="date-asc">Date (Oldest)</option>
+                            <option value="amount-desc">Amount (High to Low)</option>
+                            <option value="amount-asc">Amount (Low to High)</option>
+                            <option value="category">Category</option>
+                        </select>
+                        <select id="categoryFilter" aria-label="Filter by category">
+                            <option value="">All Categories</option>
+                        </select>
+                    </div>
+                </header>
+
+                <div class="expense-list-container">
+                    <div class="expense-list" id="allExpensesList" role="list" aria-label="All expenses list">
+                        <!-- Dynamic content -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Add Expense Section -->
+            <section id="add-expense" class="section" role="main" aria-labelledby="add-expense-title">
+                <header class="section-header">
+                    <h1 id="add-expense-title">Add New Expense</h1>
+                </header>
+
+                <div class="form-container">
+                    <form id="expenseForm" class="expense-form" role="form" aria-labelledby="add-expense-title">
+                        <div class="form-group">
+                            <label for="expenseAmount">Amount *</label>
+                            <div class="input-group">
+                                <span class="currency-symbol" id="currencySymbol">$</span>
+                                <input type="number" id="expenseAmount" step="0.01" min="0" required 
+                                       placeholder="0.00" aria-describedby="amount-error">
+                            </div>
+                            <div id="amount-error" class="error-message" role="alert" aria-live="polite"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="expenseCategory">Category *</label>
+                            <select id="expenseCategory" required aria-describedby="category-error">
+                                <option value="">Select a category</option>
+                            </select>
+                            <div id="category-error" class="error-message" role="alert" aria-live="polite"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="expenseDescription">Description</label>
+                            <input type="text" id="expenseDescription" placeholder="Enter expense description" 
+                                   aria-describedby="description-error">
+                            <div id="description-error" class="error-message" role="alert" aria-live="polite"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="expenseDate">Date *</label>
+                            <input type="date" id="expenseDate" required aria-describedby="date-error">
+                            <div id="date-error" class="error-message" role="alert" aria-live="polite"></div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" id="cancelBtn" class="btn btn-secondary">Cancel</button>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-plus" aria-hidden="true"></i>
+                                Add Expense
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Daily Budget Section -->
+            <section id="budget" class="section" role="main" aria-labelledby="budget-title">
+                <header class="section-header">
+                    <h1 id="budget-title">Daily Budget Planning</h1>
+                    <button id="setTodayBudgetBtn" class="btn btn-primary">
+                        <i class="fas fa-plus" aria-hidden="true"></i>
+                        Set Today's Budget
+                    </button>
+                </header>
+
+                <div class="budget-overview">
+                    <div class="budget-card">
+                        <div class="budget-icon">
+                            <i class="fas fa-calendar-day" aria-hidden="true"></i>
+                        </div>
+                        <div class="budget-content">
+                            <h3>Today's Budget</h3>
+                            <p class="budget-amount" id="todayBudgetAmount">$0.00</p>
+                            <p class="budget-status" id="todayBudgetStatus">Not set</p>
+                        </div>
+                    </div>
+                    <div class="budget-card">
+                        <div class="budget-icon">
+                            <i class="fas fa-chart-pie" aria-hidden="true"></i>
+                        </div>
+                        <div class="budget-content">
+                            <h3>Spent Today</h3>
+                            <p class="budget-amount" id="todaySpentAmount">$0.00</p>
+                            <p class="budget-status" id="todaySpentStatus">No expenses</p>
+                        </div>
+                    </div>
+                    <div class="budget-card">
+                        <div class="budget-icon">
+                            <i class="fas fa-balance-scale" aria-hidden="true"></i>
+                        </div>
+                        <div class="budget-content">
+                            <h3>Remaining</h3>
+                            <p class="budget-amount" id="todayRemainingAmount">$0.00</p>
+                            <p class="budget-status" id="todayRemainingStatus">-</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="budget-calendar">
+                    <h3>Weekly Budget Overview</h3>
+                    <div class="calendar-grid" id="budgetCalendar">
+                        <!-- Dynamic content -->
+                    </div>
+                </div>
+
+                <div class="budget-history">
+                    <h3>Recent Budgets</h3>
+                    <div class="budget-list" id="budgetHistoryList">
+                        <!-- Dynamic content -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Add Income Section -->
+            <section id="add-income" class="section" role="main" aria-labelledby="add-income-title">
+                <header class="section-header">
+                    <h1 id="add-income-title">Add Income</h1>
+                </header>
+
+                <div class="form-container">
+                    <form id="incomeForm" class="expense-form" role="form" aria-labelledby="add-income-title">
+                        <div class="form-group">
+                            <label for="incomeAmount">Amount *</label>
+                            <div class="input-group">
+                                <span class="currency-symbol" id="incomeCurrencySymbol">$</span>
+                                <input type="number" id="incomeAmount" step="0.01" min="0" required 
+                                       placeholder="0.00" aria-describedby="income-amount-error">
+                            </div>
+                            <div id="income-amount-error" class="error-message" role="alert" aria-live="polite"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="incomeSource">Source *</label>
+                            <input type="text" id="incomeSource" placeholder="e.g., Salary, Freelance, Investment" 
+                                   required aria-describedby="income-source-error">
+                            <div id="income-source-error" class="error-message" role="alert" aria-live="polite"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="incomeDate">Date *</label>
+                            <input type="date" id="incomeDate" required aria-describedby="income-date-error">
+                            <div id="income-date-error" class="error-message" role="alert" aria-live="polite"></div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" id="cancelIncomeBtn" class="btn btn-secondary">Cancel</button>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-plus" aria-hidden="true"></i>
+                                Add Income
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Income List Section -->
+            <section id="income-list" class="section" role="main" aria-labelledby="income-list-title">
+                <header class="section-header">
+                    <h1 id="income-list-title">Income History</h1>
+                </header>
+
+                <div class="expense-list-container">
+                    <div class="expense-list" id="incomeList" role="list" aria-label="Income list">
+                        <!-- Dynamic content -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Budget Planning Section -->
+            <section id="budget-planning" class="section" role="main" aria-labelledby="budget-planning-title">
+                <header class="section-header">
+                    <h1 id="budget-planning-title">Budget Planning</h1>
+                    <p class="section-description">Plan how to allocate your money across different categories</p>
+                </header>
+
+                <div class="budget-planning-container">
+                    <div class="budget-planning-list" id="budgetPlanningList">
+                        <!-- Dynamic content -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Reports Section -->
+            <section id="reports" class="section" role="main" aria-labelledby="reports-title">
+                <header class="section-header">
+                    <h1 id="reports-title">Reports & Analytics</h1>
+                    <div class="report-controls">
+                        <div class="date-range">
+                            <div class="date-input-group">
+                                <label for="reportStartDate">From:</label>
+                                <input type="date" id="reportStartDate" aria-label="Report start date">
+                            </div>
+                            <div class="date-input-group">
+                                <label for="reportEndDate">To:</label>
+                                <input type="date" id="reportEndDate" aria-label="Report end date">
+                            </div>
+                        </div>
+                        <div class="export-controls">
+                            <div class="export-dropdown">
+                                <button id="exportBtn" class="btn btn-secondary export-btn" data-format="csv">
+                                    <i class="fas fa-download" aria-hidden="true"></i>
+                                    <span class="btn-text">Export CSV</span>
+                                    <i class="fas fa-spinner fa-spin loading-spinner" aria-hidden="true" style="display: none;"></i>
+                                </button>
+                                <div class="export-options">
+                                    <button class="export-option" data-format="csv">
+                                        <i class="fas fa-file-csv"></i>
+                                        CSV Format
+                                    </button>
+                                    <button class="export-option" data-format="json">
+                                        <i class="fas fa-file-code"></i>
+                                        JSON Format
+                                    </button>
+                                    <button class="export-option" data-format="excel">
+                                        <i class="fas fa-file-excel"></i>
+                                        Excel Format
+                                    </button>
+                                </div>
+                            </div>
+                            <button id="exportPdfBtn" class="btn btn-secondary export-btn" data-format="pdf">
+                                <i class="fas fa-file-pdf" aria-hidden="true"></i>
+                                <span class="btn-text">Export PDF</span>
+                                <i class="fas fa-spinner fa-spin loading-spinner" aria-hidden="true" style="display: none;"></i>
+                            </button>
+                        </div>
+                    </div>
+                </header>
+
+                <div class="reports-grid">
+                    <div class="report-card summary-card">
+                        <div class="report-card-header">
+                            <h3>Monthly Summary</h3>
+                            <i class="fas fa-chart-bar" aria-hidden="true"></i>
+                        </div>
+                        <div class="report-content" id="monthlySummary">
+                            <!-- Dynamic content -->
+                        </div>
+                    </div>
+                    <div class="report-card breakdown-card">
+                        <div class="report-card-header">
+                            <h3>Category Breakdown</h3>
+                            <i class="fas fa-pie-chart" aria-hidden="true"></i>
+                        </div>
+                        <div class="table-container">
+                            <table class="report-table" id="categoryBreakdownTable">
+                                <thead>
+                                    <tr>
+                                        <th>Category</th>
+                                        <th>Amount</th>
+                                        <th>Percentage</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Dynamic content -->
+                                </tbody>
+                            </table>
+                        </div>
+                        <!-- Mobile card view for category breakdown -->
+                        <div class="mobile-cards" id="categoryBreakdownCards">
+                            <!-- Dynamic mobile cards -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="report-tabs">
+                    <button class="tab-btn active" data-table="expenses">
+                        <i class="fas fa-receipt" aria-hidden="true"></i>
+                        <span>All Expenses</span>
+                    </button>
+                    <button class="tab-btn" data-table="daily">
+                        <i class="fas fa-calendar-day" aria-hidden="true"></i>
+                        <span>Daily Summary</span>
+                    </button>
+                    <button class="tab-btn" data-table="category">
+                        <i class="fas fa-tags" aria-hidden="true"></i>
+                        <span>Category Details</span>
+                    </button>
+                </div>
+
+                <div class="report-table-section">
+                    <div class="table-container-large">
+                        <table class="report-table" id="mainReportTable">
+                            <thead id="mainReportTableHead">
+                                <!-- Dynamic headers -->
+                            </thead>
+                            <tbody id="mainReportTableBody">
+                                <!-- Dynamic content -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <!-- Mobile card view for main report table -->
+                    <div class="mobile-report-cards" id="mainReportCards">
+                        <!-- Dynamic mobile cards -->
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Settings Modal -->
+    <div id="settingsModal" class="modal" role="dialog" aria-labelledby="settings-title" aria-hidden="true">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="settings-title">Settings</h2>
+                <button class="modal-close" id="closeSettings" aria-label="Close settings">
+                    <i class="fas fa-times" aria-hidden="true"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="settings-group">
+                    <label for="currencySelect">Currency</label>
+                    <select id="currencySelect" aria-label="Select currency">
+                        <option value="USD">USD ($)</option>
+                        <option value="EUR">EUR (€)</option>
+                        <option value="GBP">GBP (£)</option>
+                        <option value="NGN">NGN (₦)</option>
+                        <option value="JPY">JPY (¥)</option>
+                    </select>
+                </div>
+                <div class="settings-group">
+                    <label for="themeSelect">Theme</label>
+                    <select id="themeSelect" aria-label="Select theme">
+                        <option value="light">Light</option>
+                        <option value="dark">Dark</option>
+                        <option value="auto">Auto</option>
+                    </select>
+                </div>
+                <div class="settings-group">
+                    <label>Categories</label>
+                    <div class="category-management">
+                        <div class="add-category">
+                            <input type="text" id="newCategory" placeholder="Add new category">
+                            <button id="addCategoryBtn" class="btn btn-primary">Add</button>
+                        </div>
+                        <div class="category-list" id="categoryList">
+                            <!-- Dynamic content -->
+                        </div>
+                    </div>
+                </div>
+                <div class="settings-group">
+                    <label>Data Management</label>
+                    <div class="data-management">
+                        <button id="resetDataBtn" class="btn btn-danger">
+                            <i class="fas fa-trash-alt" aria-hidden="true"></i>
+                            Reset All Data
+                        </button>
+                        <p class="reset-warning">This will permanently delete all expenses, income, budgets, and settings. This action cannot be undone.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Budget Modal -->
+    <div id="budgetModal" class="modal" role="dialog" aria-labelledby="budget-modal-title" aria-hidden="true">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="budget-modal-title">Set Daily Budget</h2>
+                <button class="modal-close" id="closeBudget" aria-label="Close budget modal">
+                    <i class="fas fa-times" aria-hidden="true"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="budgetForm" class="budget-form">
+                    <div class="form-group">
+                        <label for="budgetDate">Date</label>
+                        <input type="date" id="budgetDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="budgetAmount">Budget Amount *</label>
+                        <div class="input-group">
+                            <span class="currency-symbol" id="budgetCurrencySymbol">$</span>
+                            <input type="number" id="budgetAmount" step="0.01" min="0" required 
+                                   placeholder="0.00" aria-describedby="budget-amount-error">
+                        </div>
+                        <div id="budget-amount-error" class="error-message" role="alert" aria-live="polite"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="budgetNotes">Notes (Optional)</label>
+                        <textarea id="budgetNotes" placeholder="Add any notes about your budget plan..." rows="3"></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" id="cancelBudgetBtn" class="btn btn-secondary">Cancel</button>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save" aria-hidden="true"></i>
+                            Set Budget
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Expense Modal -->
+    <div id="editModal" class="modal" role="dialog" aria-labelledby="edit-title" aria-hidden="true">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="edit-title">Edit Expense</h2>
+                <button class="modal-close" id="closeEdit" aria-label="Close edit modal">
+                    <i class="fas fa-times" aria-hidden="true"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="editForm" class="expense-form">
+                    <div class="form-group">
+                        <label for="editAmount">Amount *</label>
+                        <div class="input-group">
+                            <span class="currency-symbol" id="editCurrencySymbol">$</span>
+                            <input type="number" id="editAmount" step="0.01" min="0" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="editCategory">Category *</label>
+                        <select id="editCategory" required>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="editDescription">Description</label>
+                        <input type="text" id="editDescription">
+                    </div>
+                    <div class="form-group">
+                        <label for="editDate">Date *</label>
+                        <input type="date" id="editDate" required>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" id="deleteBtn" class="btn btn-danger">Delete</button>
+                        <button type="button" id="cancelEditBtn" class="btn btn-secondary">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Save Changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay" aria-hidden="true">
+        <div class="loading-spinner">
+            <i class="fas fa-spinner fa-spin" aria-hidden="true"></i>
+        </div>
+    </div>
+
+    <!-- Export Progress Modal -->
+    <div id="exportProgressModal" class="modal" aria-hidden="true" role="dialog" aria-labelledby="export-progress-title">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="export-progress-title">Exporting Data</h2>
+            </div>
+            <div class="modal-body">
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div id="exportProgressBar" class="progress-fill"></div>
+                    </div>
+                    <p id="exportProgressText">Preparing export...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+{
+  "expenses": [
+    {
+      "id": "exp-1704067200000-demo1",
+      "amount": 25.50,
+      "category": "Food",
+      "description": "Lunch at local cafe",
+      "date": "2025-01-01",
+      "createdAt": "2025-01-01T12:00:00.000Z"
+    },
+    {
+      "id": "exp-1704153600000-demo2",
+      "amount": 45.00,
+      "category": "Transport",
+      "description": "Gas for car",
+      "date": "2025-01-02",
+      "createdAt": "2025-01-02T08:30:00.000Z"
+    },
+    {
+      "id": "exp-1704240000000-demo3",
+      "amount": 120.00,
+      "category": "Shopping",
+      "description": "New winter jacket",
+      "date": "2025-01-03",
+      "createdAt": "2025-01-03T14:20:00.000Z"
+    },
+    {
+      "id": "exp-1704326400000-demo4",
+      "amount": 85.50,
+      "category": "Bills",
+      "description": "Electricity bill",
+      "date": "2025-01-04",
+      "createdAt": "2025-01-04T09:15:00.000Z"
+    },
+    {
+      "id": "exp-1704412800000-demo5",
+      "amount": 35.00,
+      "category": "Entertainment",
+      "description": "Movie tickets",
+      "date": "2025-01-05",
+      "createdAt": "2025-01-05T19:45:00.000Z"
+    },
+    {
+      "id": "exp-1704499200000-demo6",
+      "amount": 15.75,
+      "category": "Food",
+      "description": "Coffee and pastry",
+      "date": "2025-01-06",
+      "createdAt": "2025-01-06T10:30:00.000Z"
+    },
+    {
+      "id": "exp-1704585600000-demo7",
+      "amount": 200.00,
+      "category": "Bills",
+      "description": "Internet and phone bill",
+      "date": "2025-01-07",
+      "createdAt": "2025-01-07T11:00:00.000Z"
+    },
+    {
+      "id": "exp-1704672000000-demo8",
+      "amount": 60.00,
+      "category": "Transport",
+      "description": "Uber rides",
+      "date": "2025-01-08",
+      "createdAt": "2025-01-08T16:20:00.000Z"
+    },
+    {
+      "id": "exp-1704758400000-demo9",
+      "amount": 75.25,
+      "category": "Shopping",
+      "description": "Groceries",
+      "date": "2025-01-09",
+      "createdAt": "2025-01-09T13:45:00.000Z"
+    },
+    {
+      "id": "exp-1704844800000-demo10",
+      "amount": 40.00,
+      "category": "Entertainment",
+      "description": "Restaurant dinner",
+      "date": "2025-01-10",
+      "createdAt": "2025-01-10T20:00:00.000Z"
+    }
+  ],
+  "budgets": [
+    {
+      "id": "budget-1704067200000-demo1",
+      "date": "2025-01-01",
+      "amount": 100.00,
+      "notes": "New Year's Day budget",
+      "createdAt": "2025-01-01T08:00:00.000Z"
+    },
+    {
+      "id": "budget-1704153600000-demo2",
+      "date": "2025-01-02",
+      "amount": 75.00,
+      "notes": "Regular weekday budget",
+      "createdAt": "2025-01-02T08:00:00.000Z"
+    },
+    {
+      "id": "budget-1704240000000-demo3",
+      "date": "2025-01-03",
+      "amount": 150.00,
+      "notes": "Weekend shopping budget",
+      "createdAt": "2025-01-03T08:00:00.000Z"
+    },
+    {
+      "id": "budget-1704326400000-demo4",
+      "date": "2025-01-04",
+      "amount": 80.00,
+      "notes": "Work day budget",
+      "createdAt": "2025-01-04T08:00:00.000Z"
+    },
+    {
+      "id": "budget-1704412800000-demo5",
+      "date": "2025-01-05",
+      "amount": 120.00,
+      "notes": "Weekend entertainment budget",
+      "createdAt": "2025-01-05T08:00:00.000Z"
+    }
+  ],
+  "categories": ["Food", "Transport", "Shopping", "Bills", "Entertainment", "Other"],
+  "settings": {
+    "currency": "USD",
+    "theme": "light"
+  }
+}
